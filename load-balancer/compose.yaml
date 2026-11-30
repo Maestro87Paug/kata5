@@ -1,4 +1,4 @@
-name: kata5-load-balancer
+name: kata5-repeticion-2
 
 x-replica: &replica
   image: eclipse-temurin:25-jre
@@ -31,23 +31,23 @@ services:
     volumes:
       - ./webservice.conf:/etc/nginx/conf.d/default.conf:ro
 
-  v1-a:
+  r2-v1-a:
     <<: *replica
-    command: ["v1-a", "0.0.0.0", "8081", "http://consul:8500", "fibonacci-v1"]
+    command: ["r2-v1-a", "0.0.0.0", "8081", "http://consul:8500", "fibonacci-v1"]
 
-  v1-b:
+  r2-v1-b:
     <<: *replica
-    command: ["v1-b", "0.0.0.0", "8081", "http://consul:8500", "fibonacci-v1"]
+    command: ["r2-v1-b", "0.0.0.0", "8081", "http://consul:8500", "fibonacci-v1"]
 
-  v2-a:
+  r2-v2-a:
     <<: *replica
-    command: ["v2-a", "0.0.0.0", "8081", "http://consul:8500", "fibonacci-v2"]
+    command: ["r2-v2-a", "0.0.0.0", "8081", "http://consul:8500", "fibonacci-v2"]
 
-  v2-b:
+  r2-v2-b:
     <<: *replica
-    command: ["v2-b", "0.0.0.0", "8081", "http://consul:8500", "fibonacci-v2"]
+    command: ["r2-v2-b", "0.0.0.0", "8081", "http://consul:8500", "fibonacci-v2"]
 
-  v1-c:
+  r2-v1-c:
     <<: *replica
     profiles: ["alta"]
-    command: ["v1-c", "0.0.0.0", "8081", "http://consul:8500", "fibonacci-v1"]
+    command: ["r2-v1-c", "0.0.0.0", "8081", "http://consul:8500", "fibonacci-v1"]
