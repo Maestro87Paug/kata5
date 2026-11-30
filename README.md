@@ -4,8 +4,8 @@ El cliente consulta dos versiones de Fibonacci a través de NGINX. Ambas calcula
 
 | Ruta pública (GET) | Upstream NGINX | Servicio en Consul | Réplicas iniciales |
 | --- | --- | --- | --- |
-| `/api/v1/fibonacci/?n=7` | `fibonacci_v1` | `fibonacci-v1` | `v1-a`, `v1-b` |
-| `/api/v2/fibonacci/?n=7` | `fibonacci_v2` | `fibonacci-v2` | `v2-a`, `v2-b` |
+| `/api/v1/fibonacci/?n=7` | `fibonacci_v1` | `fibonacci-v1` | `r3-v1-a`, `r3-v1-b` |
+| `/api/v2/fibonacci/?n=7` | `fibonacci_v2` | `fibonacci-v2` | `r3-v2-a`, `r3-v2-b` |
 
 ## Compilar y ejecutar
 
@@ -30,7 +30,11 @@ El cliente imprime versión, nodo y resultado hasta pulsar Ctrl+C. La primera re
 
 ## Verificar el reparto, la baja y el alta
 
-Desde `load-balancer`, con el cliente en marcha, ejecuta `docker compose stop v1-b`. Tras los chequeos y la actualización DNS, v1 debe responder desde `v1-a` y v2 debe seguir alternando entre sus dos nodos. Ejecuta `docker compose --profile alta up -d v1-c` y comprueba que v1 también responde desde el nuevo nodo. Puedes consultar las direcciones de `check` para ver las réplicas sanas de cada grupo. Para cerrar el despliegue usa `docker compose --profile alta down`.
+Desde `load-balancer`, con el cliente en marcha, ejecuta `docker compose stop r3-v1-b`. Tras los chequeos y la actualización DNS, v1 debe responder desde `r3-v1-a` y v2 debe seguir alternando entre sus dos nodos. Ejecuta `docker compose --profile alta up -d r3-v1-c` y comprueba que v1 también responde desde el nuevo nodo. Puedes consultar las direcciones de `check` para ver las réplicas sanas de cada grupo. Para cerrar el despliegue usa `docker compose --profile alta down`.
+
+### Repetición 3
+
+Esta rama identifica sus réplicas con el prefijo `r3-`. Con el cliente en marcha, sigue los pasos de baja y alta anteriores y observa la cabecera `X-Node` en ambas rutas.
 
 ### Comprobaciones realizadas
 
