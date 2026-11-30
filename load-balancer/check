@@ -1,0 +1,2 @@
+http://localhost:8500/v1/health/service/fibonacci-v1?passing=true
+http://localhost:8500/v1/health/service/fibonacci-v2?passing=true
