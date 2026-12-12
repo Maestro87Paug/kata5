@@ -10,9 +10,14 @@ public final class Fibonacci {
         if (n < 0 || n > MAX_TERMS) {
             throw new IllegalArgumentException("n debe ser un entero entre 0 y " + MAX_TERMS);
         }
-        int[] terms = new int[n];
-        if (n > 1) terms[1] = 1;
-        for (int i = 2; i < n; i++) terms[i] = terms[i - 1] + terms[i - 2];
-        return terms;
+        int[] result = new int[n];
+        int a = 0;
+        int b = 1;
+        for (int i = 0; i < n; i++) {
+            result[i] = a;
+            a = b;
+            b += result[i];
+        }
+        return result;
     }
 }
