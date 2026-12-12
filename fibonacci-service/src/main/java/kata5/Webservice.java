@@ -23,19 +23,11 @@ public record Webservice(String id, String host, int port, ConsulRegistry regist
 
     private void fibonacci(Context ctx) {
         ctx.header("X-Node", id);
-        int n;
         try {
-            n = Integer.parseInt(ctx.queryParam("n"));
-        } catch (NumberFormatException e) {
-            n = -1;
+            int[] terms = Fibonacci.terms(Integer.parseInt(ctx.queryParam("n")));
+            ctx.contentType("application/json").result(JSON.toJson(terms));
+        } catch (IllegalArgumentException e) {
+            ctx.status(400).result("n debe ser un entero entre 0 y " + Fibonacci.MAX_TERMS);
         }
-        if (n < 0 || n > 47) {
-            ctx.status(400).result("n debe ser un entero entre 0 y 47");
-            return;
-        }
-        int[] terms = new int[n];
-        if (n > 1) terms[1] = 1;
-        for (int i = 2; i < n; i++) terms[i] = terms[i - 1] + terms[i - 2];
-        ctx.contentType("application/json").result(JSON.toJson(terms));
     }
 }
