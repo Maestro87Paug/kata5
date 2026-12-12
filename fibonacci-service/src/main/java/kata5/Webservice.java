@@ -19,6 +19,16 @@ public record Webservice(String id, String host, int port, ConsulRegistry regist
             app.stop();
             throw failure;
         }
+        Runtime.getRuntime().addShutdownHook(new Thread(() -> stop(app)));
+    }
+
+    private void stop(Javalin app) {
+        try {
+            registry.deregister(id);
+        } catch (IOException | InterruptedException | RuntimeException e) {
+            System.err.println("No se pudo dar de baja " + id + ": " + e.getMessage());
+        }
+        app.stop();
     }
 
     private void fibonacci(Context ctx) {

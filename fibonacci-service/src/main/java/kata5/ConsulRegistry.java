@@ -16,7 +16,15 @@ record ConsulRegistry(String url, String service, String address) {
                 "ID", id, "Name", service, "Address", address, "Port", port,
                 "Check", Map.of("HTTP", health, "Interval", "2s", "Timeout", "1s",
                         "DeregisterCriticalServiceAfter", "1m")));
-        var request = HttpRequest.newBuilder(URI.create(url).resolve("/v1/agent/service/register"))
+        send("/v1/agent/service/register", json);
+    }
+
+    void deregister(String id) throws IOException, InterruptedException {
+        send("/v1/agent/service/deregister/" + id, "");
+    }
+
+    private void send(String path, String json) throws IOException, InterruptedException {
+        var request = HttpRequest.newBuilder(URI.create(url).resolve(path))
                 .timeout(Duration.ofSeconds(5)).header("Content-Type", "application/json")
                 .PUT(HttpRequest.BodyPublishers.ofString(json)).build();
         try (var client = HttpClient.newHttpClient()) {
